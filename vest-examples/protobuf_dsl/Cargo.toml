@@ -1,0 +1,26 @@
+[package]
+name = "protobuf_dsl"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+vstd.workspace = true
+vest_lib.workspace = true
+prost = "0.13"
+
+[build-dependencies]
+vstd.workspace = true
+prost-build = "0.13"
+
+[dev-dependencies]
+prost = "0.13"
+
+[package.metadata.verus]
+verify = true
+
+[package.metadata.verus.ide]
+extra_args = "--expand-errors"
+
+[[bin]]
+name = "protobuf_dsl"
+path = "src/main.rs"

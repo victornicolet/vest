@@ -9,6 +9,8 @@ members = [
   "map",
   "opt",
   "pair",
+  "protobuf_dsl",
+  "protobuf_v2",
   "refserializer",
   "repeat",
   "tls_dsl",

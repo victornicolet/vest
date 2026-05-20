@@ -3918,10 +3918,10 @@ pub fn serialize_{name}<'a>(v: <{upper_caml_name}Combinator as Combinator<'a, &'
         spec_{name}().wf(v@),
     ensures
         o matches Ok(n) ==> {{
-            &&& data@.len() == old(data)@.len()
-            &&& pos <= usize::MAX - n && pos + n <= data@.len()
+            &&& final(data)@.len() == old(data)@.len()
+            &&& pos <= usize::MAX - n && pos + n <= final(data)@.len()
             &&& n == spec_{name}().spec_serialize(v@).len()
-            &&& data@ == seq_splice(old(data)@, pos, spec_{name}().spec_serialize(v@))
+            &&& final(data)@ == seq_splice(old(data)@, pos, spec_{name}().spec_serialize(v@))
         }},
 {{
     let combinator = {name}();
@@ -4067,10 +4067,10 @@ pub fn serialize_{name}<'a>(v: <{upper_caml_name}Combinator as Combinator<'a, &'
 {serialize_requires}
     ensures
         o matches Ok(n) ==> {{
-            &&& data@.len() == old(data)@.len()
-            &&& pos <= usize::MAX - n && pos + n <= data@.len()
+            &&& final(data)@.len() == old(data)@.len()
+            &&& pos <= usize::MAX - n && pos + n <= final(data)@.len()
             &&& n == spec_{name}({args_view}).spec_serialize(v@).len()
-            &&& data@ == seq_splice(old(data)@, pos, spec_{name}({args_view}).spec_serialize(v@))
+            &&& final(data)@ == seq_splice(old(data)@, pos, spec_{name}({args_view}).spec_serialize(v@))
         }},
 {{
     let combinator = {name}( {args} );
@@ -4150,10 +4150,10 @@ pub fn serialize_{name}<'a>(v: <{upper_caml_name}Combinator as Combinator<'a, &'
         spec_{name}().wf(v@),
     ensures
         o matches Ok(n) ==> {{
-            &&& data@.len() == old(data)@.len()
-            &&& pos <= usize::MAX - n && pos + n <= data@.len()
+            &&& final(data)@.len() == old(data)@.len()
+            &&& pos <= usize::MAX - n && pos + n <= final(data)@.len()
             &&& n == spec_{name}().spec_serialize(v@).len()
-            &&& data@ == seq_splice(old(data)@, pos, spec_{name}().spec_serialize(v@))
+            &&& final(data)@ == seq_splice(old(data)@, pos, spec_{name}().spec_serialize(v@))
         }},
 {{
     let combinator = {name}();

@@ -1,0 +1,19 @@
+[package]
+name = "protobuf_v2"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+vstd = "=0.0.0-2026-05-17-0151"
+vest_lib2 = { path = "../../vest_lib2" }
+prost = "0.13"
+
+[build-dependencies]
+prost-build = "0.13"
+
+[package.metadata.verus]
+verify = true
+
+[[bin]]
+name = "protobuf_v2"
+path = "src/main.rs"

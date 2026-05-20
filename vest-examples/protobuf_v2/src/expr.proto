@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package expr;
+
+enum Op {
+  ADD = 0;
+  SUB = 1;
+  MUL = 2;
+  DIV = 3;
+}
+
+message BinExpr {
+  Op op = 1;
+  uint64 left = 2;
+  uint64 right = 3;
+}
+
+message Expr {
+  oneof kind {
+    uint64 lit = 1;
+    BinExpr bin = 2;
+  }
+}
